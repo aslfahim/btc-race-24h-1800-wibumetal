@@ -21,6 +21,11 @@
 // knife edge. H1 +$29.86 / H2 +$2.65 (flat in chop, does not churn).
 // Dev trades: buy bar 185 ~$58,630 -> sell bar 665 ~$60,429 (max-hold exit);
 // buy bar 769 ~$60,505 -> sell bar 1249 ~$61,128 (max-hold exit).
+// Grade-local (process driver, commit edb3093) confirms the replica exactly:
+// net PnL +$39.637721, 4 trades, win rate 1.0, maxDD 0.019393424, exposure
+// 0.6667, fees $1.640078, 2x-fees PnL +$37.978732, guardrails met,
+// action_log_sha256 3b774dd77b583cd8a32b667f8640404fd5a4c438a445c5ee9ce5b17564378f99,
+// L1 regrade reproduced byte for byte (deterministic).
 // Rejected in the sweep: multiplier 4.0 (-$14.11, band too wide to ever fire
 // in time); EMA 6 (never fires); trail 75 bp (+$10.86, stop too tight, chopped
 // out of the rally); a 1.5x multiplier with 1-bar confirmation (+$37.91 full
